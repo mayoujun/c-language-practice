@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b87">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="C语言练习器">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>C语言随堂练习器</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="side">
+      <div class="brand">
+        <span class="mark">C</span>
+        <div>
+          <h1>C语言随堂练习器</h1>
+          <p id="bankStats"></p>
+        </div>
+      </div>
+      <label>章节<select id="chapterFilter"></select></label>
+      <label>题型<select id="typeFilter"></select></label>
+      <label>考点<select id="topicFilter"></select></label>
+      <label>搜索<input id="searchInput" type="search" placeholder="题干 / 选项 / 来源"></label>
+      <div class="switch-row">
+        <button id="shuffleBtn" type="button">随机练习</button>
+        <button id="resetBtn" type="button">重置</button>
+      </div>
+      <div class="mini-stats">
+        <span id="progressText">0 / 0</span>
+        <span id="scoreText">得分 0</span>
+      </div>
+    </aside>
+    <section class="stage">
+      <div class="topbar">
+        <button id="prevBtn" type="button">上一题</button>
+        <div id="questionMeta"></div>
+        <button id="nextBtn" type="button">下一题</button>
+      </div>
+      <article class="question-card">
+        <div id="topicPill" class="pill"></div>
+        <pre id="questionStem"></pre>
+        <div id="options" class="options"></div>
+        <div class="actions">
+          <button id="checkBtn" type="button">确认答案</button>
+          <button id="revealBtn" type="button">显示答案</button>
+          <button id="wrongBtn" type="button">加入错题</button>
+        </div>
+        <div id="feedback" class="feedback" hidden></div>
+      </article>
+      <section class="review">
+        <h2>错题本</h2>
+        <div id="wrongList"></div>
+      </section>
+    </section>
+  </main>
+  <script src="./questions.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
